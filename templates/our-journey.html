@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -7,73 +8,112 @@
 
     <title>Our Journey</title>
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .site-header {
+            width: 100% !important;
+            max-width: 100% !important;
+            display: grid !important;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center !important;
+            gap: 15px;
+            padding: 15px 30px !important;
+            background: rgba(0, 0, 0, 0.65) !important;
+            margin: 0 !important;
+            box-sizing: border-box !important;
+        }
+
+        .site-logo {
+            display: flex !important;
+            align-items: center !important;
+        }
+
+        .right-logo {
+            justify-content: flex-end !important;
+        }
+
+        .site-logo img {
+            max-width: 110px !important;
+            max-height: 85px !important;
+            width: auto !important;
+            height: auto !important;
+            object-fit: contain !important;
+            display: block !important;
+        }
+
+        .site-navbar {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            flex-wrap: wrap;
+            gap: 18px !important;
+            margin: 0 !important;
+        }
+
+        .site-navbar a {
+            color: white !important;
+            text-decoration: none !important;
+            font-size: 17px !important;
+            font-weight: bold !important;
+        }
+
+        @media (max-width: 650px) {
+            .site-header {
+                grid-template-columns: 1fr 1fr;
+                padding: 12px 15px !important;
+            }
+
+            .site-logo img {
+                max-width: 85px !important;
+                max-height: 65px !important;
+            }
+
+            .site-navbar {
+                grid-column: 1 / -1;
+                grid-row: 2;
+                justify-content: center !important;
+                gap: 12px !important;
+            }
+        }
+    </style>
 </head>
 
 <body style="margin: 0; padding: 0;">
 
-    <!-- Header -->
-    <header style="
-        width: 100% !important;
-        max-width: 100% !important;
-        display: flex !important;
-        justify-content: space-between !important;
-        align-items: center !important;
-        padding: 15px 50px !important;
-        background: rgba(0, 0, 0, 0.65) !important;
-        margin: 0 !important;
-        box-sizing: border-box !important;
-    ">
+    <!-- HEADER -->
+    <header class="site-header">
 
-        <!-- Logo -->
-        <div style="
-            display: flex !important;
-            align-items: center !important;
-        ">
+        <!-- LEFT LOGO -->
+        <div class="site-logo">
             <img src="{{ url_for('static', filename='final logo.png') }}"
-                 alt="Pathshala Logo"
-                 style="
-                    width: 70px !important;
-                    height: 85px !important;
-                    object-fit: contain !important;
-                    display: block !important;
-                 ">
+                 alt="Pathshala Logo">
         </div>
 
-        <!-- Navigation -->
-        <nav style="
-            display: flex !important;
-            align-items: center !important;
-            gap: 30px !important;
-            margin-left: auto !important;
-        ">
+        <!-- NAVIGATION -->
+        <nav class="site-navbar">
 
-            <a href="/" style="color: white !important; text-decoration: none !important; font-size: 17px !important; font-weight: bold !important;">
-                Home
-            </a>
+            <a href="/">Home</a>
 
-            <a href="/football-info" style="color: white !important; text-decoration: none !important; font-size: 17px !important; font-weight: bold !important;">
-                Football
-            </a>
+            <a href="/football-info">Rules &amp; Regulations</a>
 
-            <a href="/basketball" style="color: white !important; text-decoration: none !important; font-size: 17px !important; font-weight: bold !important;">
-                Basketball
-            </a>
+            <a href="/about">About Us</a>
 
-            <a href="/about" style="color: white !important; text-decoration: none !important; font-size: 17px !important; font-weight: bold !important;">
-                About Us
-            </a>
-
-            <a href="/contact" style="color: white !important; text-decoration: none !important; font-size: 17px !important; font-weight: bold !important;">
-                Contact
-            </a>
+            <a href="/contact">Contact</a>
 
         </nav>
+
+        <!-- RIGHT LOGO -->
+        <div class="site-logo right-logo">
+            <img src="{{ url_for('static', filename='unmesh logo.png') }}"
+                 alt="Sports Club Logo">
+        </div>
 
     </header>
 
 
-    <!-- Our Journey Content -->
+    <!-- OUR JOURNEY CONTENT -->
     <main class="journey-content">
 
         <h1>Our Journey</h1>

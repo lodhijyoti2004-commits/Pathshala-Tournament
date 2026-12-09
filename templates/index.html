@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -9,6 +10,59 @@
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        /* Header with two logos */
+        .site-header {
+            display: grid !important;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .site-logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .right-logo {
+            justify-content: flex-end;
+        }
+
+        .site-logo img {
+            max-width: 110px;
+            max-height: 80px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .site-navbar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        @media (max-width: 650px) {
+            .site-header {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .site-navbar {
+                grid-column: 1 / -1;
+                grid-row: 2;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .site-logo img {
+                max-width: 85px;
+                max-height: 65px;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -18,19 +72,27 @@
     <div class="main-container">
 
         <!-- HEADER -->
-        <header class="header">
+        <header class="header site-header">
 
-            <div class="logo-box">
+            <!-- LEFT LOGO -->
+            <div class="site-logo">
                 <img src="{{ url_for('static', filename='final logo.png') }}"
-                     alt="Tournament Logo">
+                     alt="Pathshala Logo">
             </div>
 
-            <nav class="navbar">
+            <!-- MENU BAR -->
+            <nav class="navbar site-navbar">
                 <a href="/">Home</a>
-                <a href="/football-info">Football</a>
-                 <a href="/about">About Us</a>
+                <a href="/football-info">Rules &amp; Regulations</a>
+                <a href="/about">About Us</a>
                 <a href="/contact">Contact</a>
             </nav>
+
+            <!-- RIGHT LOGO -->
+            <div class="site-logo right-logo">
+                <img src="{{ url_for('static', filename='unmesh logo.png') }}"
+                     alt="Sports Club Logo">
+            </div>
 
         </header>
 
@@ -59,7 +121,7 @@
 
                     <p>
                         <strong>Tournament Date:</strong>
-                        25 December 2026 TO 27 December 2026
+                        5 January 2027 to 7 January 2027
                     </p>
 
                     <p>
@@ -69,14 +131,13 @@
 
                 </div>
 
-
                 <!-- REGISTRATION BUTTONS -->
                 <div class="button-group">
 
                     <a href="/football" class="main-button">
                         Football Registration
                     </a>
-                   
+
                 </div>
 
             </div>

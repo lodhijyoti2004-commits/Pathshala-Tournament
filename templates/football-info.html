@@ -10,6 +10,98 @@
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        /* HEADER WITH TWO LOGOS */
+        .site-header {
+            display: grid !important;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .site-logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .right-logo {
+            justify-content: flex-end;
+        }
+
+        .site-logo img {
+            max-width: 110px;
+            max-height: 80px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .site-navbar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        /* RULES SPACING */
+        .rules-box ol {
+            padding-left: 25px;
+        }
+
+        .rules-box ol li {
+            margin-bottom: 28px;
+            padding-left: 8px;
+            line-height: 1.7;
+        }
+
+        .rules-box ol li strong {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .rules-box ol li p {
+            margin: 0;
+            line-height: 1.8;
+        }
+
+        .rules-box ol li:last-child {
+            margin-bottom: 0;
+        }
+
+        .rules-final {
+            margin-top: 35px;
+        }
+
+        @media (max-width: 650px) {
+            .site-header {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .site-navbar {
+                grid-column: 1 / -1;
+                grid-row: 2;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .site-logo img {
+                max-width: 85px;
+                max-height: 65px;
+            }
+
+            .rules-box ol li {
+                margin-bottom: 22px;
+            }
+
+            .rules-box ol li strong {
+                font-size: 16px;
+            }
+        }
+    </style>
+
 </head>
 
 <body>
@@ -19,21 +111,30 @@
     <div class="main-container">
 
         <!-- HEADER -->
-        <header class="header">
+        <header class="header site-header">
 
-            <div class="logo-box">
+            <!-- LEFT LOGO -->
+            <div class="site-logo">
                 <img src="{{ url_for('static', filename='final logo.png') }}"
                      alt="Pathshala Logo">
             </div>
 
-            <nav class="navbar">
+            <!-- MENU BAR -->
+            <nav class="navbar site-navbar">
                 <a href="/">Home</a>
-                <a href="/football-info">Football</a>
+                <a href="/football-info">Rules &amp; Regulations</a>
                 <a href="/about">About Us</a>
                 <a href="/contact">Contact</a>
             </nav>
 
+            <!-- RIGHT LOGO -->
+            <div class="site-logo right-logo">
+                <img src="{{ url_for('static', filename='unmesh logo.png') }}"
+                     alt="Sports Club Logo">
+            </div>
+
         </header>
+
 
         <!-- FOOTBALL RULES PAGE -->
         <main class="rules-page">
@@ -50,11 +151,7 @@
                 </p>
 
             </div>
-            <div class="football-registration-link">
-    <a href="/football">REGISTER YOUR TEAM</a>
-</div>
-
-
+           
             <!-- RULES -->
             <section class="rules-section">
 
@@ -63,76 +160,147 @@
                     <ol>
 
                         <li>
-                            <strong>Registration</strong>
+                            <strong>Tournament Format (Knockout)</strong>
                             <p>
-                                All participating teams must submit their
-                                registration forms before the deadline.
+                                The tournament will follow a knockout format.
+                                The team that loses a match will be eliminated
+                                from the tournament, while the winning team
+                                will advance to the next round.
+                            </p>
+                        </li>
+
+                        <li>
+                            <strong>Team Composition</strong>
+                            <p>
+                                Each team will consist of 12 players, with
+                                7 players on the field. A minimum of 5 players
+                                is required to start a match. Rolling
+                                substitutions will be allowed.
                             </p>
                         </li>
 
                         <li>
                             <strong>Match Duration</strong>
                             <p>
-                                Match duration and format will be decided by
-                                the tournament organizers and communicated
-                                to all participating teams before the matches.
+                                Each match will consist of two halves of
+                                20 minutes each, with a 5-minute interval.
+                                The organisers may change the match duration
+                                if required.
                             </p>
                         </li>
 
                         <li>
-                            <strong>Substitution</strong>
+                            <strong>Kick-in</strong>
                             <p>
-                                Substitutions will be allowed as per the
-                                tournament rules communicated before the
-                                start of the competition.
+                                A kick-in will be awarded when the ball
+                                crosses the touchline. A goal cannot be
+                                scored directly from a kick-in.
                             </p>
                         </li>
 
                         <li>
-                            <strong>Reporting Time</strong>
+                            <strong>Yellow and Red Cards</strong>
                             <p>
-                                All teams must report at the venue at least
-                                30 minutes before their scheduled match time.
+                                Yellow and red cards will be applicable.
+                                Disciplinary decisions may carry forward
+                                throughout the tournament.
                             </p>
                         </li>
 
                         <li>
-                            <strong>Discipline</strong>
+                            <strong>Kick-off</strong>
                             <p>
-                                Players, coaches and team officials must
-                                maintain discipline and respect opponents,
-                                referees and organizers. Misconduct may
-                                result in disciplinary action.
+                                A goal can be scored directly from a kick-off.
+                            </p>
+                        </li>
+
+                        <li>
+                            <strong>Goal Kick</strong>
+                            <p>
+                                A goal kick will be awarded when the ball
+                                crosses the goal line after last touching
+                                an attacking player. A goal can be scored
+                                directly from a goal kick.
+                            </p>
+                        </li>
+
+                        <li>
+                            <strong>Goalkeeper Rules</strong>
+                            <p>
+                                If the goalkeeper collects the ball, they
+                                may kick or throw it. However, a goal
+                                cannot be scored directly by throwing
+                                the ball.
+                            </p>
+                        </li>
+
+                        <li>
+                            <strong>Knockout Match</strong>
+                            <p>
+                                If a knockout match ends in a draw, the
+                                winner will be decided by a penalty shoot-out
+                                (3 kicks per team). Sudden death will be
+                                used if required.
+                            </p>
+                        </li>
+
+                        <li>
+                            <strong>Player Uniform</strong>
+                            <p>
+                                All players must wear their proper school
+                                sports kit, stockings, shin guards and
+                                appropriate football shoes.
+                            </p>
+                        </li>
+
+                        <li>
+                            <strong>Identity and Age Verification</strong>
+                            <p>
+                                All players must carry a valid School ID
+                                Card and Date of Birth proof. If the
+                                organisers feel that a player may be older
+                                than the permitted age for their category,
+                                they have the right to check the player's
+                                identity and age proof at any time. All
+                                teams must ensure that players participate
+                                only in their correct age category.
+                            </p>
+                        </li>
+
+                        <li>
+                            <strong>Protest</strong>
+                            <p>
+                                Any team wishing to raise a complaint
+                                regarding a match must submit it in writing
+                                within 30 minutes after the match ends.
+                                Any applicable protest fee will be
+                                communicated by the organisers.
                             </p>
                         </li>
 
                         <li>
                             <strong>Referee's Decision</strong>
                             <p>
-                                The referee's decisions regarding match play
-                                must be respected. Any protest or complaint
-                                must be submitted to the tournament organizers
-                                by the team coach.
+                                The referee's decision will be final and
+                                must be respected by all players and teams.
                             </p>
                         </li>
 
                         <li>
-                            <strong>Fair Play</strong>
+                            <strong>Organisers' Authority</strong>
                             <p>
-                                All teams are expected to play fairly and
-                                honestly. Unsporting behaviour, deliberate
-                                misconduct or violation of tournament rules
-                                may lead to penalties or disqualification.
+                                The organising committee has the right
+                                to interpret, modify or update the
+                                tournament rules whenever necessary.
                             </p>
                         </li>
 
                         <li>
-                            <strong>Organizers' Authority</strong>
+                            <strong>Reporting Time</strong>
                             <p>
-                                The tournament organizers reserve the right
-                                to resolve disputes, modify the schedule
-                                and take necessary decisions regarding
-                                matters not covered under these rules.
+                                All teams must arrive at the venue at least
+                                30 minutes before their scheduled match
+                                time and report to the organisers.
                             </p>
                         </li>
 
@@ -141,6 +309,7 @@
                 </div>
 
             </section>
+
 
             <!-- FINAL NOTE -->
             <section class="rules-final">

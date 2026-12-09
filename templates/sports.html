@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -9,6 +10,58 @@
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .site-header {
+            display: grid !important;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .site-logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .right-logo {
+            justify-content: flex-end;
+        }
+
+        .site-logo img {
+            max-width: 110px;
+            max-height: 80px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .site-navbar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        @media (max-width: 650px) {
+            .site-header {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .site-navbar {
+                grid-column: 1 / -1;
+                grid-row: 2;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .site-logo img {
+                max-width: 85px;
+                max-height: 65px;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -18,26 +71,32 @@
     <div class="main-container">
 
         <!-- HEADER -->
-        <header class="header">
+        <header class="header site-header">
 
-            <div class="logo-box">
+            <!-- LEFT LOGO -->
+            <div class="site-logo">
                 <img src="{{ url_for('static', filename='final logo.png') }}"
-                     alt="Tournament Logo">
+                     alt="Pathshala Logo">
             </div>
 
-            <nav class="navbar">
+            <!-- MENU -->
+            <nav class="navbar site-navbar">
                 <a href="/">Home</a>
-                <a href="/football-info">Football</a>
-                <a href="/basketball">Basketball</a>
+                <a href="/football-info">Rules &amp; Regulations</a>
                 <a href="/about">About Us</a>
                 <a href="/contact">Contact</a>
             </nav>
+
+            <!-- RIGHT LOGO -->
+            <div class="site-logo right-logo">
+                <img src="{{ url_for('static', filename='unmesh logo.png') }}"
+                     alt="Sports Club Logo">
+            </div>
 
         </header>
 
 
         <!-- SPORTS CONTENT -->
-
         <section class="sports-page">
 
             <h1>Sports</h1>
@@ -74,21 +133,23 @@
                 Since 2019, we have moved to the Pathshala Hostel Campus
                 grounds with a football field and basketball court on campus.
             </p>
-            <h4>Sports Coordinator</4h>
+
+            <h4>Sports Coordinator</h4>
+
             <p>Ms. Jyoti Lodhi</p>
 
             <p>
                 Our children are currently being coached by
-                <strong>BFA (Baroda Football Academy)</strong> in Football .
+                <strong>BFA (Baroda Football Academy)</strong> in Football.
             </p>
 
             <p>
-                <strong>Mr. Vishvesh Dunakhe</strong> is coaching our children
+                <strong>Mr. Vishavesh Dunakhe</strong> is coaching our children
                 in Karate.
             </p>
 
             <p>
-                <strong>Mr P.V.Chandran</strong> is coaching our children
+                <strong>Mr. P.V. Chandran</strong> is coaching our children
                 in Skateboarding.
             </p>
 
@@ -96,21 +157,21 @@
                 <strong>Mr. Milan Wagh</strong> is coaching our children in
                 Malkhamb.
             </p>
+
             <p>
-                <stronng>Mr. Harsh Dayma</stronng>is coaching our childrenin 
-                Basketball
-            </p>
-            <p>
-                <strong>Ms Palwinder Gill</strong> is coaching our children
-                Chess
+                <strong>Mr. Harsh Dayma</strong> is coaching our children
+                in Basketball.
             </p>
 
+            <p>
+                <strong>Ms. Palwinder Gill</strong> is coaching our children
+                in Chess.
+            </p>
 
         </section>
 
 
         <!-- FOOTER -->
-
         <footer class="footer">
             © 2026 Tournament Registration. All Rights Reserved.
         </footer>

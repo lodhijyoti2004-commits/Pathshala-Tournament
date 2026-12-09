@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -9,6 +10,58 @@
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .site-header {
+            display: grid !important;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .site-logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .right-logo {
+            justify-content: flex-end;
+        }
+
+        .site-logo img {
+            max-width: 110px;
+            max-height: 80px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .site-navbar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        @media (max-width: 650px) {
+            .site-header {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .site-navbar {
+                grid-column: 1 / -1;
+                grid-row: 2;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .site-logo img {
+                max-width: 85px;
+                max-height: 65px;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -18,20 +71,27 @@
     <div class="main-container">
 
         <!-- HEADER -->
-        <header class="header">
+        <header class="header site-header">
 
-            <div class="logo-box">
+            <!-- LEFT LOGO -->
+            <div class="site-logo">
                 <img src="{{ url_for('static', filename='final logo.png') }}"
-                     alt="Tournament Logo">
+                     alt="Pathshala Logo">
             </div>
 
-            <nav class="navbar">
+            <!-- MENU -->
+            <nav class="navbar site-navbar">
                 <a href="/">Home</a>
-                <a href="/football-info">Football</a>
-                <a href="/basketball-info">Basketball</a>
+                <a href="/football-info">Rules &amp; Regulations</a>
                 <a href="/about">About Us</a>
                 <a href="/contact">Contact</a>
             </nav>
+
+            <!-- RIGHT LOGO -->
+            <div class="site-logo right-logo">
+                <img src="{{ url_for('static', filename='unmesh logo.png') }}"
+                     alt="Sports Club Logo">
+            </div>
 
         </header>
 
@@ -44,16 +104,16 @@
                  class="about-wide-image">
 
             <div class="about-text">
+
                 <!-- ABOUT US OPTIONS -->
+                <div class="about-options">
 
-<div class="about-options">
+                    <a href="/our-journey">Our Journey</a>
+                    <a href="/academics">Academics</a>
+                    <a href="/sports">Sports</a>
+                    <a href="/campus">Campus</a>
 
-    <a href="/our-journey">Our Journey</a>
-    <a href="/academics">Academics</a>
-    <a href="/sports">Sports</a>
-    <a href="/campus">Campus</a>
-
-</div>
+                </div>
 
                 <p>
                     <strong>Srotoshwini</strong> is a Vadodara city based Trust,
@@ -70,11 +130,25 @@
                     <strong>Pathshala</strong> is an informal school that has
                     a hybrid learning program which focuses on creative,
                     child-centred education and overall development.
-                    Pathshala Informal School: a school that has a hybrid learning program that marries the guidelines of Reggio Emilia Philosophy of child-centric education (Project Based Learning) with NIOS board learning expectations so the end result is a very skilled individual ready for joining the workforce.
-Pathshala Hostel: a residential facility for children where the focus is, all round development of the child including academics, sports, extra curricular activities, vocational training & career counseling. Pathshala classes now run on hostel campus.
+                    Pathshala Informal School: a school that has a hybrid
+                    learning program that marries the guidelines of Reggio
+                    Emilia Philosophy of child-centric education (Project
+                    Based Learning) with NIOS board learning expectations
+                    so the end result is a very skilled individual ready
+                    for joining the workforce.
+
+                    Pathshala Hostel: a residential facility for children
+                    where the focus is, all round development of the child
+                    including academics, sports, extra curricular activities,
+                    vocational training &amp; career counseling.
+                    Pathshala classes now run on hostel campus.
                 </p>
+
                 <p>
-                    Pathshala is an informal school and residential hostel facility for 100 children. Our focus from the very beginning has been of holistic learning. Learning @ Pathshala is based on the following core principles –
+                    Pathshala is an informal school and residential hostel
+                    facility for 100 children. Our focus from the very
+                    beginning has been of holistic learning. Learning @
+                    Pathshala is based on the following core principles –
                 </p>
 
             </div>
